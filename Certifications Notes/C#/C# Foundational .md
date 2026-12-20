@@ -273,6 +273,24 @@ Tanto los arrays como los strings tienen una gran cantidad de métodos de ayuda 
   * `Array.Clear()`: "Limpia" los elementos de un array, estableciéndolos a su valor por defecto (`0` para números, `null` para tipos de referencia).
   * `Array.Resize()`: Cambia el número de elementos que puede contener un array.
 
+#### Ejemplos
+
+```csharp
+int[] numbers = { 4, 1, 3, 2 };
+
+Array.Sort(numbers);
+Console.WriteLine(string.Join(", ", numbers)); // 1, 2, 3, 4
+
+Array.Reverse(numbers);
+Console.WriteLine(string.Join(", ", numbers)); // 4, 3, 2, 1
+
+Array.Clear(numbers, 1, 2);
+Console.WriteLine(string.Join(", ", numbers)); // 4, 0, 0, 1
+
+Array.Resize(ref numbers, 6);
+Console.WriteLine(string.Join(", ", numbers)); // 4, 0, 0, 1, 0, 0
+```
+
 ### `null` vs. Cadena Vacía (`""`)
 
 Al usar `Array.Clear()` en un array de strings, los elementos se establecen a `null`.
