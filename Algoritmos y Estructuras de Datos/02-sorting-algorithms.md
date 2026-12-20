@@ -1,7 +1,5 @@
 # Fase 2: Sorting Algorithms
 
-[← Volver al índice](README.md)
-
 Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]` pasa a `[1, 2, 3, 5, 8]`.
 
 > **Qué hay que dominar:** no memorizar el código. Hay que poder explicar **cómo funciona**, **su Big O** y **cuándo usarlo**, y poder **leer** una implementación en C# para reconocer cuál es.

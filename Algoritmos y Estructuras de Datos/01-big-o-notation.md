@@ -1,7 +1,5 @@
 # Fase 1: Big O Notation
 
-[← Volver al índice](README.md)
-
 ## 1. ¿Qué es Big O?
 
 Una forma de medir **qué tan eficiente es un algoritmo**: cómo **crece su costo** (tiempo o memoria) cuando aumenta la cantidad de datos `n`. No importa solo que el código funcione, sino qué pasa con 10, 10.000 o 1 millón de elementos.
