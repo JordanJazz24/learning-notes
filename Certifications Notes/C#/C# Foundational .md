@@ -393,6 +393,34 @@ Los strings en C# son **inmutables** (no cambian en memoria, cada modificación 
 | **Modificación de Contenido** | `Replace()`, `Insert()`, `Remove()` | Reemplazan caracteres por otros, insertan texto en una posición específica o eliminan fragmentos de la cadena. |
 | **Conversión a Estructuras** | `Split()`, `ToCharArray()` | Convierten el string en piezas manejables, ya sea un array de palabras (`string[]`) o un array de letras individuales (`char[]`). |
 
+### Ejemplos de cada método
+
+```csharp
+Console.WriteLine("cat".PadLeft(5, '.'));       // ..cat
+Console.WriteLine("cat".PadRight(5, '.'));      // cat..
+
+string spaces = "  Hola, mundo  ";
+Console.WriteLine(spaces.Trim());                // Hola, mundo
+Console.WriteLine(spaces.TrimStart());           // Hola, mundo  
+Console.WriteLine(spaces.TrimEnd());             //   Hola, mundo
+Console.WriteLine("Hola".Length);                // 4
+
+string greeting = "Hola, mundo";
+Console.WriteLine(greeting.Contains("mundo"));    // True
+Console.WriteLine(greeting.StartsWith("Hola"));   // True
+Console.WriteLine(greeting.EndsWith("mundo"));    // True
+Console.WriteLine(greeting.Substring(6, 5));      // mundo
+
+Console.WriteLine(greeting.Replace("mundo", "C#")); // Hola, C#
+Console.WriteLine("Hola".Insert(4, ", mundo"));     // Hola, mundo
+Console.WriteLine(greeting.Remove(4, 7));         // Hola
+
+string[] colors = "rojo,verde,azul".Split(',');
+Console.WriteLine(string.Join(" | ", colors));   // rojo | verde | azul
+char[] letters = "C#".ToCharArray();
+Console.WriteLine(string.Join(", ", letters));   // C, #
+```
+
 ---
 
 # 🔍 Búsqueda Avanzada y Manipulación de Substrings
