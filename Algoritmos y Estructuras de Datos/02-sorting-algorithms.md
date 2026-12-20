@@ -44,6 +44,31 @@ Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]`
 
 **Pista para reconocerlo en código:** dos `for` anidados, comparación `arr[j] > arr[j + 1]`, intercambio con `temp` y el límite interno `Length - 1 - i`.
 
+**Implementación en C# (con la optimización que da el mejor caso O(n)):**
+
+```csharp
+static void BubbleSort(int[] arr)
+{
+    int n = arr.Length;
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        bool swapped = false;
+
+        for (int j = 0; j < n - 1 - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                (arr[j], arr[j + 1]) = (arr[j + 1], arr[j]);
+                swapped = true;
+            }
+        }
+
+        if (!swapped) break;   // sin intercambios: ya está ordenado
+    }
+}
+```
+
 ---
 
 ### 2. Selection Sort
@@ -68,6 +93,28 @@ Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]`
 
 **Pista para reconocerlo:** una variable `minIndex`, un ciclo interno que busca el menor desde `i + 1`, y un intercambio al final de cada pasada.
 
+**Implementación en C#:**
+
+```csharp
+static void SelectionSort(int[] arr)
+{
+    int n = arr.Length;
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        int minIndex = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            if (arr[j] < arr[minIndex])
+                minIndex = j;
+        }
+
+        (arr[i], arr[minIndex]) = (arr[minIndex], arr[i]);   // un solo intercambio por pasada
+    }
+}
+```
+
 ---
 
 ### 3. Insertion Sort
@@ -90,6 +137,27 @@ Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]`
 - Evitarlo con arrays grandes y desordenados.
 
 **Pista para reconocerlo:** `key = arr[i]`, un `while (j >= 0 && arr[j] > key)` que corre elementos a la derecha, y luego `arr[j + 1] = key`.
+
+**Implementación en C#:**
+
+```csharp
+static void InsertionSort(int[] arr)
+{
+    for (int i = 1; i < arr.Length; i++)
+    {
+        int key = arr[i];     // elemento a insertar
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] > key)
+        {
+            arr[j + 1] = arr[j];   // desplaza el mayor a la derecha
+            j--;
+        }
+
+        arr[j + 1] = key;          // inserta en su posición
+    }
+}
+```
 
 ---
 
@@ -116,6 +184,37 @@ Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]`
 
 **Pista para reconocerlo:** `mid = Length / 2`, copia a `left` y `right`, dos llamadas recursivas y una función `Merge`.
 
+**Implementación en C#:**
+
+```csharp
+static void MergeSort(int[] arr)
+{
+    if (arr.Length <= 1) return;          // caso base
+
+    int mid = arr.Length / 2;
+    int[] left = new int[mid];
+    int[] right = new int[arr.Length - mid];
+
+    Array.Copy(arr, 0, left, 0, left.Length);
+    Array.Copy(arr, mid, right, 0, right.Length);
+
+    MergeSort(left);                       // divide
+    MergeSort(right);
+    Merge(arr, left, right);               // combina
+}
+
+static void Merge(int[] arr, int[] left, int[] right)
+{
+    int i = 0, j = 0, k = 0;
+
+    while (i < left.Length && j < right.Length)
+        arr[k++] = left[i] <= right[j] ? left[i++] : right[j++];   // <= mantiene la estabilidad
+
+    while (i < left.Length) arr[k++] = left[i++];
+    while (j < right.Length) arr[k++] = right[j++];
+}
+```
+
 ---
 
 ### 5. Quick Sort
@@ -140,6 +239,41 @@ Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]`
 - Evitarlo si se necesita garantía de peor caso o estabilidad.
 
 **Pista para reconocerlo:** una función `Partition`, `pivot = arr[high]`, y llamadas recursivas a `pivotIndex - 1` y `pivotIndex + 1`.
+
+**Implementación en C# (pivote = último elemento):**
+
+```csharp
+static void QuickSort(int[] arr, int low, int high)
+{
+    if (low < high)
+    {
+        int pivotIndex = Partition(arr, low, high);
+
+        QuickSort(arr, low, pivotIndex - 1);
+        QuickSort(arr, pivotIndex + 1, high);
+    }
+}
+
+static int Partition(int[] arr, int low, int high)
+{
+    int pivot = arr[high];
+    int i = low - 1;                       // frontera de la zona de menores
+
+    for (int j = low; j < high; j++)
+    {
+        if (arr[j] <= pivot)
+        {
+            i++;
+            (arr[i], arr[j]) = (arr[j], arr[i]);
+        }
+    }
+
+    (arr[i + 1], arr[high]) = (arr[high], arr[i + 1]);   // pivote a su lugar definitivo
+    return i + 1;
+}
+
+// Uso: QuickSort(numbers, 0, numbers.Length - 1);
+```
 
 ---
 
@@ -170,6 +304,42 @@ Ordenar es organizar elementos de menor a mayor (o al revés): `[5, 3, 8, 1, 2]`
 - Inconvenientes: **no es estable**, es más complejo y en la práctica suele ser más lento que Quick Sort.
 
 **Pista para reconocerlo:** una función `Heapify` con `left = 2 * i + 1`, `right = 2 * i + 2` y `largest`.
+
+**Implementación en C#:**
+
+```csharp
+static void HeapSort(int[] arr)
+{
+    int n = arr.Length;
+
+    // 1. Construir el Max Heap
+    for (int i = n / 2 - 1; i >= 0; i--)
+        Heapify(arr, n, i);
+
+    // 2. Mover la raíz (el mayor) al final y restaurar el heap
+    for (int i = n - 1; i > 0; i--)
+    {
+        (arr[0], arr[i]) = (arr[i], arr[0]);
+        Heapify(arr, i, 0);
+    }
+}
+
+static void Heapify(int[] arr, int n, int i)
+{
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    if (left < n && arr[left] > arr[largest]) largest = left;
+    if (right < n && arr[right] > arr[largest]) largest = right;
+
+    if (largest != i)
+    {
+        (arr[i], arr[largest]) = (arr[largest], arr[i]);
+        Heapify(arr, n, largest);
+    }
+}
+```
 
 ---
 
