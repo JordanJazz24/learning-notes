@@ -8,7 +8,7 @@ Notas de estudio sobre ingeniería de software, pensadas para repasar.
 
 | Tema | Estado | Notas |
 |---|---|---|
-| Algoritmos y estructuras de datos | En progreso | [Big O](fundamentos/algoritmos-y-estructuras-de-datos/01-big-o-notation.md), [Algoritmos de ordenamiento](fundamentos/algoritmos-y-estructuras-de-datos/02-sorting-algorithms.md). Pendientes: estructuras de datos y algoritmos de búsqueda |
+| Algoritmos y estructuras de datos | En progreso | [Big O](fundamentos/algoritmos-y-estructuras-de-datos/01-big-o-notation.md), [Algoritmos de ordenamiento](fundamentos/algoritmos-y-estructuras-de-datos/02-sorting-algorithms.md), [Estructuras de datos](fundamentos/algoritmos-y-estructuras-de-datos/03-data-structures.md). Pendiente: algoritmos de búsqueda |
 | Programación orientada a objetos | Con notas | [Conceptos clave y relaciones entre clases](fundamentos/oop/conceptos-clave-y-relaciones-entre-clases.md), [Introducción a los patrones](fundamentos/oop/introduccion-a-los-patrones.md), [Principios SOLID](fundamentos/oop/principios-solid.md) |
 
 ### Lenguajes y frameworks
